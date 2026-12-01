@@ -2,7 +2,7 @@
 // الصقي هنا رابط Apps Script الجديد (الخاص بهذه المنصة) — ينتهي بـ /exec
 // إذا بقي فارغاً تعمل المنصة في "وضع التجربة"
 window.APP_CONFIG = {
-  SCRIPT_URL: "",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxHka1C0wgXud46sTLe2DciPnPpc1ry2RmbzfKzw6P8wOVoM_H6Pwlh_nsUKvxN72JU/exec",
   SCHOOL: "مدرسة المبادئ للتعليم الأساسي والثانوي",
   PRINCIPAL: "أ. روية الساعدي",
   DEPARTMENT: "قسم الذكاء الاصطناعي والتكنولوجيا",
