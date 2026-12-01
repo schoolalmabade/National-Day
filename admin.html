@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة المديرة | اليوم الوطني الإماراتي الـ55</title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0b4d32;--green:#0e6b45;--red:#c8102e;--line:#e2d3b5;--muted:#6f604c;--paper:#f4ead7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.6 "Tajawal",sans-serif;background:var(--paper);color:#0f1d17}
+h1,h2{font-family:"El Messiri",sans-serif;margin:0}
+.top{background:var(--night);color:#fff;padding:18px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:24px}.top .sp{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+.flag{height:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='13'%3E%3Crect width='26' height='13' fill='%23c8102e'/%3E%3Crect width='26' height='2' fill='%231b1712'/%3E%3Crect y='11' width='26' height='2' fill='%231b1712'/%3E%3Cpath d='M0 11 L6.5 3 L13 11Z' fill='%231b1712'/%3E%3Cpath d='M13 2 L19.5 10 L26 2Z' fill='%23fffaf0'/%3E%3C/svg%3E") repeat-x}
+main{padding:22px max(4vw,16px);max-width:1300px;margin:auto}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font:700 15px "Tajawal";cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:inherit}
+.btn.g{background:var(--green);color:#fff;border-color:var(--green)}.btn.r{background:var(--red);color:#fff;border-color:var(--red)}.btn.w{background:#ffffff1a;color:#fff;border-color:#ffffff40}
+.btn:focus-visible{outline:3px solid #c9a227}
+.btn[disabled]{opacity:.5;cursor:wait}
+.login{max-width:420px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+input,select{width:100%;font:16px "Tajawal";padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;min-height:46px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi b{display:block;font:700 30px "El Messiri";color:var(--night)}.kpi span{color:var(--muted);font-size:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px}
+.panel h2{font-size:20px;margin-bottom:12px}
+.exp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.exp .btn{justify-content:center;flex-direction:column;min-height:84px;gap:2px}
+.exp small{font-weight:400;color:inherit;opacity:.8}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--night);color:#fff;text-align:start;padding:10px;position:sticky;top:0}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fbf6ea}
+.msg{max-width:420px;white-space:pre-wrap}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.t-new{background:#fff3cd;color:#8a6d00}.t-ok{background:#d8f3e3;color:#00602c}.t-hide{background:#fde2e6;color:#a10b28}
+.acts{display:flex;gap:6px;flex-wrap:wrap}.acts .btn{min-height:36px;padding:4px 10px;font-size:14px}
+.scroll{overflow:auto;max-height:70vh;border-radius:12px;border:1px solid var(--line)}
+.toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:var(--night);color:#fff;padding:12px 18px;border-radius:12px;display:none;z-index:9}
+.err{color:var(--red);font-weight:700;min-height:22px;margin-top:8px}
+@media(max-width:800px){.kpis,.exp{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr}
+ thead{display:none}tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 10px}td::before{content:attr(data-l)" : ";font-weight:700;color:var(--muted)}}
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<div class="top"><h1>لوحة المديرة — تهاني اليوم الوطني الإماراتي الـ55</h1>
+  <div class="sp" id="topBtns" hidden>
+    <a class="btn w" id="openSheet" target="_blank" rel="noopener">فتح جدول الردود</a>
+    <a class="btn w" id="openFolder" target="_blank" rel="noopener">مجلد الدرايف</a>
+    <button class="btn w" id="logout">خروج</button>
+  </div>
+</div>
+
+<div class="login" id="loginBox">
+  <h2 style="font-size:24px;margin-bottom:6px">دخول الإدارة</h2>
+  <p style="color:var(--muted);margin-top:0">أدخلي كلمة المرور المحددة في Apps Script.</p>
+  <form id="loginForm"><input type="password" id="pw" placeholder="كلمة المرور" autocomplete="current-password"><button class="btn g" style="width:100%;margin-top:12px;justify-content:center">دخول</button></form>
+  <div class="err" id="loginErr"></div>
+</div>
+
+<main id="app" hidden>
+  <div class="kpis">
+    <div class="kpi"><b id="kAll">0</b><span>إجمالي المشاركات</span></div>
+    <div class="kpi"><b id="kNew">0</b><span>بانتظار المراجعة</span></div>
+    <div class="kpi"><b id="kOk">0</b><span>منشورة على الجدار</span></div>
+    <div class="kpi"><b id="kVid">0</b><span>صور ومقاطع</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>التقارير</h2>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
+      <label for="repScope" style="font-weight:700">تشمل:</label>
+      <select id="repScope" style="width:auto"><option value="all">كل المشاركات</option><option value="معتمدة">المعتمدة فقط</option><option value="بانتظار المراجعة">بانتظار المراجعة</option></select>
+    </div>
+    <div class="exp">
+      <button class="btn g" data-f="xlsx">تقرير Excel<small>جدول منسّق + إحصاءات</small></button>
+      <button class="btn" data-f="pdf" data-o="portrait">PDF عمودي<small>A4 للطباعة</small></button>
+      <button class="btn" data-f="pdf" data-o="landscape">PDF أفقي<small>A4 عرضي</small></button>
+      <button class="btn r" data-f="email">إرسال إلى بريدي<small>Excel + PDF</small></button>
+    </div>
+    <p style="color:var(--muted);font-size:14px;margin:10px 0 0">كل تقرير يُحفظ تلقائياً أيضاً في مجلد «التقارير» على Google Drive.</p>
+  </div>
+
+  <div class="panel">
+    <h2>المشاركات</h2>
+    <div class="filters">
+      <input id="q" placeholder="بحث بالاسم أو نص التهنئة">
+      <select id="fStatus"><option value="">كل الحالات</option><option>بانتظار المراجعة</option><option>معتمدة</option><option>مخفية</option></select>
+      <select id="fRole"><option value="">كل الصفات</option><option>طالبة</option><option>ولي أمر</option><option>معلمة</option><option>موظفة إدارية</option></select>
+      <select id="fGrade"><option value="">كل الصفوف</option></select>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>#</th><th>التاريخ</th><th>الاسم</th><th>الصفة</th><th>الصف</th><th>التهنئة</th><th>المرفق</th><th>الحالة</th><th>إجراء</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script>
+{
+const C = window.APP_CONFIG || {}, $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let PW = ""; try { PW = sessionStorage.getItem("adm") || ""; } catch(_){}
+let ROWS = [];
+const toast = (t, ms = 3500) => { $("toast").textContent = t; $("toast").style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => $("toast").style.display = "none", ms); };
+async function api(body){
+  if (!C.SCRIPT_URL) throw new Error("لم يُضف رابط Apps Script في config.js");
+  const r = await fetch(C.SCRIPT_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({ action:"admin", password: PW, ...body }) });
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || "خطأ"); return j;
+}
+async function load(){
+  const j = await api({ op:"list" });
+  ROWS = j.rows; $("openSheet").href = j.sheetUrl; $("openFolder").href = j.folderUrl;
+  $("loginBox").hidden = true; $("app").hidden = false; $("topBtns").hidden = false;
+  const gs = [...new Set(ROWS.map(r => r.grade).filter(Boolean))];
+  $("fGrade").innerHTML = '<option value="">كل الصفوف</option>' + gs.map(g => `<option>${esc(g)}</option>`).join("");
+  render();
+}
+function render(){
+  $("kAll").textContent = ROWS.length;
+  $("kNew").textContent = ROWS.filter(r => r.status === "بانتظار المراجعة").length;
+  $("kOk").textContent = ROWS.filter(r => r.status === "معتمدة").length;
+  $("kVid").textContent = ROWS.filter(r => r.video).length;
+  const q = $("q").value.trim(), st = $("fStatus").value, ro = $("fRole").value, gr = $("fGrade").value;
+  const list = ROWS.filter(r => (!q || (r.name + r.message + r.student).includes(q)) && (!st || r.status === st) && (!ro || r.role === ro) && (!gr || r.grade === gr));
+  const cls = s => s === "معتمدة" ? "t-ok" : s === "مخفية" ? "t-hide" : "t-new";
+  $("rows").innerHTML = list.length ? list.map(r => `<tr>
+    <td data-l="#">${esc(r.no)}</td><td data-l="التاريخ">${esc(r.date)}<br><small>${esc(r.time)}</small></td>
+    <td data-l="الاسم"><b>${esc(r.name)}</b>${r.student ? "<br><small>الطالبة: " + esc(r.student) + "</small>" : ""}</td>
+    <td data-l="الصفة">${esc(r.role)}</td><td data-l="الصف">${esc(r.grade)}${r.section ? " / " + esc(r.section) : ""}</td>
+    <td data-l="التهنئة" class="msg">${esc(r.message)}</td>
+    <td data-l="المرفق">${r.video ? `<a href="${esc(r.video)}" target="_blank" rel="noopener">فتح ${esc(r.kind || "")}</a>` : "—"}</td>
+    <td data-l="الحالة"><span class="tag ${cls(r.status)}">${esc(r.status)}</span></td>
+    <td data-l="إجراء"><div class="acts">
+      ${r.status !== "معتمدة" ? `<button class="btn g" data-id="${esc(r.no)}" data-s="معتمدة">اعتماد</button>` : ""}
+      ${r.status !== "مخفية" ? `<button class="btn" data-id="${esc(r.no)}" data-s="مخفية">إخفاء</button>` : ""}
+    </div></td></tr>`).join("") : '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px">لا توجد مشاركات مطابقة</td></tr>';
+}
+["q","fStatus","fRole","fGrade"].forEach(id => $(id).addEventListener("input", render));
+$("rows").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-id]"); if (!b) return;
+  b.disabled = true;
+  try { await api({ op:"status", no: b.dataset.id, status: b.dataset.s }); const r = ROWS.find(x => String(x.no) === b.dataset.id); if (r) r.status = b.dataset.s; render(); toast("تم التحديث"); }
+  catch (err) { toast(err.message); b.disabled = false; }
+});
+function b64dl(b64, mime, name){
+  const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([u], { type: mime })); const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+document.querySelectorAll(".exp .btn").forEach(b => b.addEventListener("click", async () => {
+  const all = document.querySelectorAll(".exp .btn"); all.forEach(x => x.disabled = true);
+  toast("جارٍ تجهيز التقرير… (10–30 ثانية)", 60000);
+  try {
+    const j = await api({ op:"report", format: b.dataset.f, orientation: b.dataset.o || "portrait", scope: $("repScope").value });
+    if (j.file) b64dl(j.file.data, j.file.mime, j.file.name);
+    toast(j.message || "تم — وحُفظت نسخة في مجلد التقارير");
+  } catch (err) { toast("تعذّر: " + err.message); }
+  all.forEach(x => x.disabled = false);
+}));
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault(); PW = $("pw").value; $("loginErr").textContent = "";
+  try { await load(); try { sessionStorage.setItem("adm", PW); } catch(_){} } catch (err) { $("loginErr").textContent = err.message; }
+});
+$("logout").addEventListener("click", () => { try { sessionStorage.removeItem("adm"); } catch(_){} location.reload(); });
+if (PW) load().catch(() => {});
+}
+</script>
+</body>
+</html>
